@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Fetch Project</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <aside class="sidebar">
+            <h2>Авторы</h2>
+            <ul id="authorFilter">
+                <!-- Авторы будут добавлены динамически -->
+            </ul>
+        </aside>
+
+        <section class="content">
+            <h2>Посты</h2>
+            <div id="postsContainer">
+                <!-- Посты будут загружены динамически -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalPostTitle"></h2>
+            <p id="modalPostBody"></p>
+            <h3>Комментарии к статье</h3>
+            <div id="modalComments"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Copyright 2025 Fetch Project</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
