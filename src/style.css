@@ -1,0 +1,230 @@
+/* === ОБЩИЕ СТИЛИ === */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(120deg, #dfe9f3, #ffffff);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* === ШАПКА === */
+header {
+  background: #1e6eff;
+  color: white;
+  padding: 25px 0;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+#search {
+  margin-top: 15px;
+  padding: 10px 15px;
+  width: 60%;
+  max-width: 400px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* === ОСНОВНОЙ КОНТЕЙНЕР === */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* === КОЛОНКА АВТОРОВ === */
+.authors {
+  width: 220px;
+  background: #f9fbff;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.authors h2 {
+  text-align: center;
+  color: #1e6eff;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.authors ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.authors li {
+  margin: 8px 0;
+}
+
+.authors button {
+  width: 100%;
+  background: #1e6eff;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.authors button:hover,
+.authors button.active {
+  background: #155cd6;
+}
+
+/* === СПИСОК ПОСТОВ === */
+main {
+  flex-grow: 1;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.post {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.post:hover {
+  transform: translateY(-3px);
+}
+
+.post h3 {
+  margin: 0 0 10px;
+  color: #1e6eff;
+}
+
+.post p {
+  color: #444;
+  line-height: 1.5;
+}
+
+.post button {
+  background: #1e6eff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.post button:hover {
+  background: #155cd6;
+}
+
+/* === МОДАЛЬНОЕ ОКНО === */
+.modal {
+  display: none; /* по умолчанию скрыта */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  justify-content: center; /* центрирование по горизонтали */
+  align-items: center;     /* центрирование по вертикали */
+  z-index: 1000;
+}
+
+/* Содержимое модалки */
+.modal-content {
+  position: relative;
+  background: white;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 80vh;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  animation: showModal 0.3s ease;
+}
+
+/* Когда модалка активна */
+.modal.active {
+  display: flex; /* включаем флекс-центрирование */
+}
+
+@keyframes showModal {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* === КНОПКА ЗАКРЫТИЯ === */
+.close {
+  position: absolute;
+  right: 25px;
+  top: 15px;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+}
+
+.close:hover {
+  color: #1e6eff;
+}
+
+/* === КОММЕНТАРИИ В МОДАЛКЕ === */
+#modalComments div {
+  background: #f3f6fc;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+#modalComments strong {
+  color: #1e6eff;
+}
+
+#modalComments p {
+  margin: 5px 0 0;
+  color: #333;
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .authors {
+    width: 90%;
+    position: static;
+  }
+
+  #search {
+    width: 80%;
+  }
+}

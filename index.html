@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Посты и комментарии</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header>
+    <h1>Лента постов</h1>
+    <input type="text" id="search" placeholder="Поиск по постам...">
+  </header>
+
+  <div class="container">
+    <aside class="authors">
+      <h2>Авторы</h2>
+      <ul id="authorsList"></ul>
+    </aside>
+
+    <main id="posts"></main>
+  </div>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalBody"></p>
+      <h3>Комментарии:</h3>
+      <div id="modalComments"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
